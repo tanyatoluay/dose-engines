@@ -1,0 +1,30 @@
+# Python
+.venv/
+venv/
+external/otps-venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Patient data and results (PortPy dataset, DICOM, matrices, dose files)
+data/
+results/
+*.h5
+*.npz
+*.npy
+*.dcm
+*.tgz
+*.tar
+
+# Outputs of the comparison (workbooks and figures are regenerated from the scripts)
+update meeting/full patients/Lung_Patient_*/
+update meeting/full patients/figures/
+*.xlsx
+
+# Build products
+external/ccc_tuned/CCC_DoseEngine
+external/ccc_tuned/CCC_DoseEngine.prev
+hpc/logs/
+
+# OS
+.DS_Store

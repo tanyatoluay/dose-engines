@@ -1,0 +1,14 @@
+# OpenTPS environment (external/otps-venv), pinned to the Mac's otps-venv (Python 3.12.5) on 16 Dec 2026.
+# opentps_core itself is installed from external/opentps/opentps_core (editable, --no-deps) by 1_setup.sh.
+numpy==2.5.5
+scipy==1.18.1
+h5py==3.16.0
+pydicom==3.0.2
+SimpleITK==2.5.8
+matplotlib==3.11.2
+pandas==3.1.2
+scikit-image==0.26.0
+nibabel==5.5.0
+pymedphys==0.41.0
+pillow==13.0.0
+requests==2.34.2

@@ -1,0 +1,70 @@
+{
+  "_comment": "Same as dicom_lung.json, but the dose influence matrix is computed with the pyRadMC Monte Carlo engine on the CT grid (cropped to BODY), with the same pyRadPlan beamlets as the pencil-beam matrix. Cached as <patient>_pyradmc.h5 next to the pencil-beam <patient>.h5. The optimizer works on 5 x 5 x 6 mm blocks of CT voxels (optimization_grid_mm), like the 5 mm pencil-beam grid; all reported metrics and the hard-constraint check use the full CT-grid dose.",
+  "backend": "dicom",
+  "patients": [
+    "Lung_Patient_3"
+  ],
+  "scorecard": "config/scorecard_lung.json",
+  "budget": 10,
+  "allowed_factors": [
+    0.5,
+    0.75,
+    1.5,
+    2.0
+  ],
+  "max_adjustments_per_iteration": 3,
+  "repeats": {
+    "random": 5,
+    "llm": 3,
+    "llm_no_history": 3
+  },
+  "seed": 1234,
+  "llm": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 2048,
+    "temperature": null,
+    "max_api_calls": 80
+  },
+  "dicom": {
+    "dicom_root": "data/dicom",
+    "cache_dir": "data/dicom_cache",
+    "protocol": "config/protocols/lung_2Gy_30Fx.json",
+    "solver": "SCS",
+    "solver_kwargs": {},
+    "weight_bounds_factor": 100.0,
+    "dose_engine": {
+      "bixel_width_mm": 5.0,
+      "dose_grid_mm": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "arc_spacing_deg": 20.0,
+      "prescription_gy": null,
+      "n_fractions": null,
+      "target": "PTV",
+      "structure_aliases": {},
+      "engine": "pyradmc",
+      "mc": {
+        "n_histories_per_beamlet": 100000,
+        "n_batches": 10,
+        "seed": 20261212,
+        "truncation": 0.005,
+        "beam": "varian-6mv",
+        "cross_sections": "analytic",
+        "outside_body": "air",
+        "crop_margin_mm": 10.0,
+        "device": "cpu",
+        "beamlet_group_size": null,
+        "truncation_mode": "stochastic"
+      }
+    },
+    "optimization_grid_mm": [
+      5.0,
+      5.0,
+      6.0
+    ],
+    "sparsify_rel_tol": 0.003,
+    "correction_iterations": 2
+  }
+}

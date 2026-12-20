@@ -1,0 +1,174 @@
+{
+  "_comment": "Lung_2Gy_30Fx for the DICOM backend. Objectives are PortPy's optimization_params_Lung_2Gy_30Fx.json unchanged (same ids, types and weights); constraints are its rind max-dose constraints plus the max/mean dose limits of PortPy's clinical criteria. Left out: max dose on GTV/CTV (PortPy skips them too), SKIN <= 60 Gy (PortPy's SKIN is a surface shell; a body contour from an RTSTRUCT is a filled volume, so the limit would cap the PTV), and DVH (V) criteria, which are not convex.",
+  "name": "Lung_2Gy_30Fx",
+  "prescription_gy": "from_rtplan",
+  "objective_functions": [
+    {
+      "type": "quadratic-overdose",
+      "structure_name": "PTV",
+      "weight": 10000,
+      "dose_gy": "prescription_gy"
+    },
+    {
+      "type": "linear-overdose",
+      "structure_name": "CORD",
+      "weight": 100,
+      "dose_gy": 50
+    },
+    {
+      "type": "quadratic-underdose",
+      "structure_name": "PTV",
+      "weight": 100000,
+      "dose_gy": "prescription_gy"
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "CORD",
+      "weight": 10
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "ESOPHAGUS",
+      "weight": 20
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "HEART",
+      "weight": 20
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "LUNG_L",
+      "weight": 10
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "LUNG_R",
+      "weight": 10
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "LUNGS_NOT_GTV",
+      "structure_def": "(LUNG_L | LUNG_R) - GTV",
+      "weight": 10
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "RIND_0",
+      "structure_def": "(PTV+5) - PTV",
+      "weight": 5
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "RIND_1",
+      "structure_def": "(PTV+10) - (PTV + 5)",
+      "weight": 5
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "RIND_2",
+      "structure_def": "(PTV+30) - (PTV + 10)",
+      "weight": 3
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "RIND_3",
+      "structure_def": "(PTV+50) - (PTV + 30)",
+      "weight": 3
+    },
+    {
+      "type": "quadratic",
+      "structure_name": "RIND_4",
+      "structure_def": "(PTV + inf) - (PTV + 50)",
+      "weight": 3
+    },
+    {
+      "type": "smoothness-quadratic",
+      "weight": 100
+    }
+  ],
+  "constraints": [
+    {
+      "type": "max_dose",
+      "structure_name": "RIND_0",
+      "structure_def": "(PTV+5) - PTV",
+      "limit_dose_gy": "1.1*prescription_gy"
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "RIND_1",
+      "structure_def": "(PTV+10) - (PTV + 5)",
+      "limit_dose_gy": "1.05*prescription_gy"
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "RIND_2",
+      "structure_def": "(PTV+30) - (PTV + 10)",
+      "limit_dose_gy": "0.9*prescription_gy"
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "RIND_3",
+      "structure_def": "(PTV+50) - (PTV + 30)",
+      "limit_dose_gy": "0.85*prescription_gy"
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "RIND_4",
+      "structure_def": "(PTV + inf) - (PTV + 50)",
+      "limit_dose_gy": "0.75*prescription_gy"
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "PTV",
+      "limit_dose_gy": 69
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "ESOPHAGUS",
+      "limit_dose_gy": 66
+    },
+    {
+      "type": "mean_dose",
+      "structure_name": "ESOPHAGUS",
+      "limit_dose_gy": 34
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "HEART",
+      "limit_dose_gy": 66
+    },
+    {
+      "type": "mean_dose",
+      "structure_name": "HEART",
+      "limit_dose_gy": 27
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "LUNG_L",
+      "limit_dose_gy": 66
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "LUNG_R",
+      "limit_dose_gy": 66
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "CORD",
+      "limit_dose_gy": 50
+    },
+    {
+      "type": "max_dose",
+      "structure_name": "LUNGS_NOT_GTV",
+      "structure_def": "(LUNG_L | LUNG_R) - GTV",
+      "limit_dose_gy": 66
+    },
+    {
+      "type": "mean_dose",
+      "structure_name": "LUNGS_NOT_GTV",
+      "structure_def": "(LUNG_L | LUNG_R) - GTV",
+      "limit_dose_gy": 21
+    }
+  ]
+}

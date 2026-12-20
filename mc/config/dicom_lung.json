@@ -1,0 +1,38 @@
+{
+  "_comment": "Plan from your own DICOM (CT + RTSTRUCT + RTPLAN). Each patient id is a folder under dicom.dicom_root (any nesting inside). The dose influence matrix is computed with pyRadPlan on first use and cached as H5 in dicom.cache_dir.",
+  "backend": "dicom",
+  "patients": ["Lung_Patient_3"],
+  "scorecard": "config/scorecard_lung.json",
+
+  "budget": 10,
+  "allowed_factors": [0.5, 0.75, 1.5, 2.0],
+  "max_adjustments_per_iteration": 3,
+
+  "repeats": {"random": 5, "llm": 3, "llm_no_history": 3},
+  "seed": 1234,
+
+  "llm": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 2048,
+    "temperature": null,
+    "max_api_calls": 80
+  },
+
+  "dicom": {
+    "dicom_root": "data/dicom",
+    "cache_dir": "data/dicom_cache",
+    "protocol": "config/protocols/lung_2Gy_30Fx.json",
+    "solver": "SCS",
+    "solver_kwargs": {},
+    "weight_bounds_factor": 100.0,
+    "dose_engine": {
+      "bixel_width_mm": 5.0,
+      "dose_grid_mm": [5.0, 5.0, 5.0],
+      "arc_spacing_deg": 20.0,
+      "prescription_gy": null,
+      "n_fractions": null,
+      "target": "PTV",
+      "structure_aliases": {}
+    }
+  }
+}

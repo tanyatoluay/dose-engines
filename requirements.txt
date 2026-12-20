@@ -1,0 +1,21 @@
+# core (toy backend, baselines, analysis, MCP server)
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+mcp>=1.2            # works with both the 1.x (FastMCP) and 2.x (MCPServer) Python SDK
+
+# LLM agent experiments
+anthropic>=0.40
+
+# real planning backend
+portpy              # pulls in cvxpy; see https://github.com/PortPy-Project/PortPy
+huggingface_hub     # PortPy needs it to download the dataset, but does not install it itself
+
+# DICOM backend: own dose calculation (dose influence matrix) from CT / RTSTRUCT / RTPLAN
+pyradplan==0.8.0    # open-source photon pencil-beam engine (matRad port); pins numpy<2.4
+pydicom>=2.4
+h5py>=3.11
+rt-utils            # only for scripts/make_test_dicom.py (writing an RTSTRUCT)
+# Mosek is fastest for PortPy problems and free for academic use (needs a license file).
+# Without it, set "solver": "CLARABEL" or "SCS" in the config.
+mosek
