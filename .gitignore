@@ -8,7 +8,15 @@ __pycache__/
 
 # Patient data and results (PortPy dataset, DICOM, matrices, dose files)
 data/
-results/
+# results/ is ignored except the frozen OpenTPS beam model used by the benchmark
+results/*
+!results/ct_grid/
+results/ct_grid/*
+!results/ct_grid/Lung_Patient_51/
+results/ct_grid/Lung_Patient_51/*
+!results/ct_grid/Lung_Patient_51/opentps_tuning/
+results/ct_grid/Lung_Patient_51/opentps_tuning/*
+!results/ct_grid/Lung_Patient_51/opentps_tuning/model_tuned.json
 *.h5
 *.npz
 *.npy

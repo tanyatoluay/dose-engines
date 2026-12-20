@@ -1,0 +1,2 @@
+{"engine": {"rsafe": 4.0, "cutoff": 0.001}, "spectrum": null,
+ "note": "OpenTPS CCC tuned to PortPy open fields (Lung_Patient_51, gantry 180): dose-mask margin 2 -> 4 cm, per-beamlet dose cutoff 0.5 % -> 0.1 %; default spectrum (a fitted spectrum gave no gain); zero-depth hardening reference summed over the whole spectrum (OpenTPS bug fix, global scale only)"}
